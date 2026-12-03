@@ -1,0 +1,20 @@
+[project]
+name = "triage-audit"
+version = "0.1.0"
+description = "Label-validity audit checks for medical triage datasets"
+requires-python = ">=3.10"
+dependencies = ["pandas", "scikit-learn"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

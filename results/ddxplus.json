@@ -1,0 +1,54 @@
+{
+  "command": "python -I -X utf8 scripts/real_runs.py ddxplus",
+  "results": [
+    {
+      "name": "template_collapse",
+      "status": "pass",
+      "metrics": {
+        "rows": 1025602,
+        "distinct_combinations": 819500,
+        "ratio": 0.799043,
+        "label_deterministic": false
+      },
+      "threshold": "fail: distinct/rows < 0.01; warn: < 0.1"
+    },
+    {
+      "name": "split_overlap",
+      "status": "warn",
+      "metrics": {
+        "train_rows": 1025602,
+        "test_rows": 134529,
+        "feature_overlap_rate": 0.1957,
+        "exact_duplicate_rate": 0.1957,
+        "label_agreement": 0.9999,
+        "train_duplicate_rate": 0.201
+      },
+      "threshold": "fail: overlap > 0.20; warn: overlap > 0.05 or label agreement < 0.9"
+    },
+    {
+      "name": "class_balance",
+      "status": "warn",
+      "metrics": {
+        "classes": 49,
+        "majority_class": "URTI",
+        "majority_share": 0.0628,
+        "rarest_class": "Bronchiolitis",
+        "rarest_share": 0.0003
+      },
+      "threshold": "fail: majority > 0.90; warn: majority > 0.60 or rarest < 0.01"
+    },
+    {
+      "name": "class_balance[severity]",
+      "status": "pass",
+      "metrics": {
+        "classes": 5,
+        "majority_class": "4",
+        "majority_share": 0.3104,
+        "rarest_class": "1",
+        "rarest_share": 0.0777,
+        "unmapped_severity_rows": 0
+      },
+      "threshold": "fail: majority > 0.90; warn: majority > 0.60 or rarest < 0.01"
+    }
+  ]
+}

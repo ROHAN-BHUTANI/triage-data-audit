@@ -1,0 +1,110 @@
+{
+  "command": "python -I -X utf8 scripts/real_runs.py hf",
+  "results": [
+    {
+      "name": "label_alias",
+      "status": "fail",
+      "metrics": {
+        "identical": false,
+        "bijection": true,
+        "a_determines_b": true,
+        "b_determines_a": true
+      },
+      "threshold": "fail: identical or bijection; warn: one-way deterministic"
+    },
+    {
+      "name": "text_label_dependence",
+      "status": "fail",
+      "metrics": {
+        "cv_accuracy": 0.3789,
+        "majority_baseline": 0.3667,
+        "gain": 0.0122,
+        "rows_used": 13923
+      },
+      "threshold": "fail: gain < 0.02; warn: gain < 0.05"
+    },
+    {
+      "name": "template_collapse",
+      "status": "fail",
+      "metrics": {
+        "rows": 13923,
+        "distinct_combinations": 10,
+        "ratio": 0.000718,
+        "label_deterministic": false
+      },
+      "threshold": "fail: distinct/rows < 0.01; warn: < 0.1"
+    },
+    {
+      "name": "language_label_check",
+      "status": "fail",
+      "metrics": {
+        "rows_checked": 13923,
+        "mismatches": 4252,
+        "mismatch_rate": 0.3054,
+        "per_language": {
+          "English": {
+            "mismatches": 1610,
+            "rows": 4570
+          },
+          "Hindi": {
+            "mismatches": 836,
+            "rows": 4532
+          },
+          "Hinglish": {
+            "mismatches": 1806,
+            "rows": 4821
+          }
+        },
+        "detected_script_counts": {
+          "Latin": 6008,
+          "Devanagari": 5389,
+          "Gujarati": 1269,
+          "none": 1257
+        }
+      },
+      "threshold": "fail: mismatch rate > 0.10; warn: > 0.01"
+    },
+    {
+      "name": "class_balance",
+      "status": "pass",
+      "metrics": {
+        "classes": 3,
+        "majority_class": "Mild",
+        "majority_share": 0.3667,
+        "rarest_class": "Severe",
+        "rarest_share": 0.2683
+      },
+      "threshold": "fail: majority > 0.90; warn: majority > 0.60 or rarest < 0.01"
+    },
+    {
+      "name": "template_collapse[label=disease]",
+      "status": "fail",
+      "metrics": {
+        "rows": 13923,
+        "distinct_combinations": 10,
+        "ratio": 0.000718,
+        "label_deterministic": true
+      },
+      "threshold": "fail: distinct/rows < 0.01; warn: < 0.1"
+    },
+    {
+      "name": "in_sample_triple_lookup",
+      "status": "info",
+      "metrics": {
+        "majority_severity_per_triple_accuracy": 0.3853
+      },
+      "threshold": "not cross-validated; reproduces the earlier manual 0.385"
+    },
+    {
+      "name": "text_label_dependence[patient_query]",
+      "status": "fail",
+      "metrics": {
+        "cv_accuracy": 0.3776,
+        "majority_baseline": 0.3667,
+        "gain": 0.0109,
+        "rows_used": 13923
+      },
+      "threshold": "fail: gain < 0.02; warn: gain < 0.05"
+    }
+  ]
+}

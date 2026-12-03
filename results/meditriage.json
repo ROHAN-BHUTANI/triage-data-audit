@@ -1,0 +1,100 @@
+{
+  "command": "python -I -X utf8 scripts/real_runs.py meditriage",
+  "results": [
+    {
+      "name": "text_label_dependence",
+      "status": "warn",
+      "metrics": {
+        "cv_accuracy": 0.9627,
+        "majority_baseline": 0.9415,
+        "gain": 0.0212,
+        "rows_used": 15996
+      },
+      "threshold": "fail: gain < 0.02; warn: gain < 0.05"
+    },
+    {
+      "name": "language_label_check",
+      "status": "pass",
+      "metrics": {
+        "rows_checked": 15996,
+        "mismatches": 26,
+        "mismatch_rate": 0.0016,
+        "per_language": {
+          "en": {
+            "mismatches": 26,
+            "rows": 3999
+          },
+          "hinglish": {
+            "mismatches": 0,
+            "rows": 11997
+          }
+        },
+        "detected_script_counts": {
+          "Latin": 15970,
+          "none": 26
+        }
+      },
+      "threshold": "fail: mismatch rate > 0.10; warn: > 0.01"
+    },
+    {
+      "name": "split_overlap",
+      "status": "fail",
+      "metrics": {
+        "train_rows": 15996,
+        "test_rows": 2000,
+        "feature_overlap_rate": 0.2675,
+        "exact_duplicate_rate": 0.2675,
+        "label_agreement": 1.0,
+        "train_duplicate_rate": 0.158
+      },
+      "threshold": "fail: overlap > 0.20; warn: overlap > 0.05 or label agreement < 0.9"
+    },
+    {
+      "name": "class_balance",
+      "status": "fail",
+      "metrics": {
+        "classes": 5,
+        "majority_class": "S4",
+        "majority_share": 0.9415,
+        "rarest_class": "S1",
+        "rarest_share": 0.0033
+      },
+      "threshold": "fail: majority > 0.90; warn: majority > 0.60 or rarest < 0.01"
+    },
+    {
+      "name": "split_overlap[seed_id]",
+      "status": "pass",
+      "metrics": {
+        "train_rows": 15996,
+        "test_rows": 2000,
+        "feature_overlap_rate": 0.0,
+        "exact_duplicate_rate": 0.0,
+        "label_agreement": null,
+        "train_duplicate_rate": 0.75
+      },
+      "threshold": "fail: overlap > 0.20; warn: overlap > 0.05 or label agreement < 0.9"
+    },
+    {
+      "name": "class_balance[all splits]",
+      "status": "fail",
+      "metrics": {
+        "classes": 5,
+        "majority_class": "S4",
+        "majority_share": 0.9418,
+        "rarest_class": "S1",
+        "rarest_share": 0.0031
+      },
+      "threshold": "fail: majority > 0.90; warn: majority > 0.60 or rarest < 0.01"
+    },
+    {
+      "name": "english_duplicate_texts",
+      "status": "warn",
+      "metrics": {
+        "en_rows": 4999,
+        "repeat_rows": 2641,
+        "distinct_texts_repeated": 2150
+      },
+      "threshold": "script-level count, no threshold"
+    }
+  ]
+}
